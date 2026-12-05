@@ -27,7 +27,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Rust
         run: |
@@ -36,11 +36,6 @@ jobs:
           rustup component add rustfmt clippy --toolchain ${RUST_TOOLCHAIN}
         env:
           RUSTUP_TOOLCHAIN: ${{ env.RUST_TOOLCHAIN }}
-
-      - name: Cache Rust dependencies
-        uses: stellar/actions/rust-cache@main
-        with:
-          cache-targets: wasm32v1-none
 
       - name: Format check
         run: cargo +${RUST_TOOLCHAIN} fmt -- --check
