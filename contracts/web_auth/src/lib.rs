@@ -46,3 +46,5 @@ impl WebAuthContract {
         Ok(())
     }
 }
+
+mod test;

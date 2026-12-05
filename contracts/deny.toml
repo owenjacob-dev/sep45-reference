@@ -72,6 +72,12 @@ db-urls = ["https://github.com/RustSec/advisory-db"]
 ignore = [
     { id = "RUSTSEC-2024-0388", reason = "crate derivative is unmaintained" },
     { id = "RUSTSEC-2024-0436", reason = "crate paste is unmaintained" },
+    # Both come only with soroban-env-host, which runs the tests: built for
+    # wasm, the contracts link soroban-env-guest instead, so neither crate is
+    # in a contract. Their fixes are new major versions, which
+    # soroban-env-host 23 cannot take.
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 is only in soroban-env-host, which runs the tests, not in the contracts' wasm" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4 is only in soroban-env-host, which runs the tests, not in the contracts' wasm; only its AVX-512 backend is affected" },
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.
