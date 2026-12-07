@@ -59,13 +59,19 @@ stellar contract info meta --id <contract ID> --network <network>
 
 ## Deploying on pubnet
 
-Use stellar-cli 23.3.0, and set `RPC_URL` to a pubnet Stellar RPC server. The deployer is a new key and nothing else. The contract has no admin, so the key holds no power over the contract once it is created. It only pays the fees and the rent. On testnet in December 2026 the whole deploy cost 7.27 XLM. Extending the code's time to live to the maximum was 6.93 XLM of that; the upload cost 0.28 XLM, the deploy 0.003 XLM and the instance's extension 0.05 XLM. Pubnet's rent can be higher than testnet's.
+Use stellar-cli 23.3.0, and set `RPC_URL` to a pubnet Stellar RPC server. The deployer is a new key and nothing else. The contract has no admin, so the key holds no power over the contract once it is created. It only pays the fees and the rent. Simulated on pubnet in December 2026, the deploy costs about 3.8 XLM:
+- the upload, 2.53 XLM, which pays rent for the 2,073,600 ledgers (about four months) that a new entry lives on pubnet
+- the deploy, about 0.03 XLM
+- extending the code to the maximum, about 1.2 XLM
+- extending the instance, about 0.01 XLM
+
+The account also keeps 1 XLM as its minimum balance. Rent rates move with the network's state, so send some margin.
 
 ```bash
 stellar network add pubnet --rpc-url "$RPC_URL" \
   --network-passphrase "Public Global Stellar Network ; September 2015"
 stellar keys generate web-auth-deployer
-stellar keys address web-auth-deployer   # send it 25 XLM from a wallet or an exchange: that creates the account
+stellar keys address web-auth-deployer   # send it 10 XLM from a wallet or an exchange: that creates the account
 
 gh release download v1.0.0 --repo owenjacob-dev/sep45-reference --pattern web_auth.wasm
 gh attestation verify web_auth.wasm --repo owenjacob-dev/sep45-reference
