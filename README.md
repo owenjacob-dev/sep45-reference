@@ -30,7 +30,7 @@ It fails with `MissingArgument` (1) without `account` or `web_auth_domain_accoun
 
 | Network | Contract ID | Release | Wasm hash (sha256) |
 | --- | --- | --- | --- |
-| pubnet | not deployed yet | | |
+| pubnet | [`CAJJSAAEZ6LTL753JYEUCIWNJ2FG3RWUSYOWZUOI3JFD4K5LKGBAZ4CZ`](https://stellar.expert/explorer/public/contract/CAJJSAAEZ6LTL753JYEUCIWNJ2FG3RWUSYOWZUOI3JFD4K5LKGBAZ4CZ) | [`v1.0.0`](https://github.com/owenjacob-dev/sep45-reference/releases/tag/v1.0.0) | `8a6e6ced683d753b5b5873e15482d37162da7d66b879cb02708601d54d11cbc4` |
 | testnet | [`CCA6SGZCJ3KHGTI6WEDRXWXN5DMFGDXWSSJUMDVY53G4WDR7D37PRPAH`](https://stellar.expert/explorer/testnet/contract/CCA6SGZCJ3KHGTI6WEDRXWXN5DMFGDXWSSJUMDVY53G4WDR7D37PRPAH) | [`v1.0.0`](https://github.com/owenjacob-dev/sep45-reference/releases/tag/v1.0.0) | `8a6e6ced683d753b5b5873e15482d37162da7d66b879cb02708601d54d11cbc4` |
 
 The contract each network's server uses is the `WEB_AUTH_CONTRACT_ID` in its `stellar.toml`: see [pubnet's](https://stellar-key-recovery.com/.well-known/stellar.toml) and [testnet's](https://testnet.stellar-key-recovery.com/.well-known/stellar.toml).
