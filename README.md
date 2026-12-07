@@ -59,13 +59,19 @@ stellar contract info meta --id <contract ID> --network <network>
 
 ## Deploying on pubnet
 
-Use stellar-cli 23.3.0, and set `RPC_URL` to a pubnet Stellar RPC server. The deployer is a new key and nothing else. The contract has no admin, so the key holds no power over the contract once it is created. It only pays the fees and the rent, a few XLM.
+Use stellar-cli 23.3.0, and set `RPC_URL` to a pubnet Stellar RPC server. The deployer is a new key and nothing else. The contract has no admin, so the key holds no power over the contract once it is created. It only pays the fees and the rent. Simulated on pubnet in December 2026, the deploy costs about 3.8 XLM:
+- the upload, 2.53 XLM, which pays rent for the 2,073,600 ledgers (about four months) that a new entry lives on pubnet
+- the deploy, about 0.03 XLM
+- extending the code to the maximum, about 1.2 XLM
+- extending the instance, about 0.01 XLM
+
+The account also keeps 1 XLM as its minimum balance. Rent rates move with the network's state, so send some margin.
 
 ```bash
 stellar network add pubnet --rpc-url "$RPC_URL" \
   --network-passphrase "Public Global Stellar Network ; September 2015"
 stellar keys generate web-auth-deployer
-stellar keys address web-auth-deployer   # send it 5 XLM from a wallet
+stellar keys address web-auth-deployer   # send it 10 XLM from a wallet or an exchange: that creates the account
 
 gh release download v1.0.0 --repo owenjacob-dev/sep45-reference --pattern web_auth.wasm
 gh attestation verify web_auth.wasm --repo owenjacob-dev/sep45-reference
@@ -96,4 +102,4 @@ stellar contract extend --wasm-hash <wasm hash> --ledgers-to-extend <max_entry_t
 
 Check the deployment as above, and add it to the table. The server's `stellar.toml` and the contract its challenges call then change to it together. SEP-45 clients check that each challenge calls the contract `stellar.toml` names.
 
-Anyone can extend the contract's time to live again before it runs out, with the same `extend` commands.
+Anyone can extend the contract's time to live again before it runs out, with the same `extend` commands. To take back what the deployer has left, including its 1 XLM minimum balance, merge it into another account with `stellar tx new account-merge --source-account web-auth-deployer --account <G...> --network pubnet`.
